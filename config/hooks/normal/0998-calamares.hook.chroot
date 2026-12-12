@@ -1,0 +1,71 @@
+#!/bin/bash
+set -e
+echo "💜 A instalar Calamares..."
+
+apt update
+apt install -y calamares calamares-settings-debian
+
+mkdir -p /etc/calamares/branding/muse
+cat > /etc/calamares/settings.conf << 'EOF'
+modules-search: [ local, /usr/lib/calamares/modules, /usr/share/calamares/modules ]
+sequence:
+    - show:
+            - welcome
+            - locale
+            - keyboard
+            - partition
+            - users
+            - summary
+    - exec:
+            - partition
+            - mount
+            - unpackfs
+            - machineid
+            - fstab
+            - locale
+            - keyboard
+            - localecfg
+            - users
+            - displaymanager
+            - networkcfg
+            - hwclock
+            - services-systemd
+            - bootloader-config
+            - grubcfg
+            - postcfg
+            - umount
+    - show:
+            - finished
+branding: muse
+prompt-install: true
+dont-chroot: false
+EOF
+
+cat > /etc/calamares/branding/muse/branding.desc << 'EOF'
+---
+componentName:  muse
+welcomeStyleCalamares: true
+strings:
+    productName:         Muse Linux
+    shortProductName:    Muse
+    version:             1.0 Inspire Edition
+    shortVersion:        1.0
+    bootloaderEntryName: Muse Linux
+    productUrl:          https://github.com/teu-user/muse-linux
+    supportUrl:          https://github.com/teu-user/muse-linux/issues
+    knownIssues:         Muse Linux 1.0
+    releaseNotes:        Primeira versão estável
+images:
+    productLogo:         "logo.png"
+    productIcon:         "logo.png"
+    productWelcome:      "welcome.png"
+slideshow:             "show.qml"
+style:
+    sidebarBackground:  "#6D28D9"
+    sidebarText:        "#FFFFFF"
+    sidebarTextSelect:  "#A78BFA"
+EOF
+
+# Copiar logo para o branding
+cp /usr/share/muse/logo.png /etc/calamares/branding/muse/logo.png 2>/dev/null || true
+cp /usr/share/muse/logo.png /etc/calamares/branding/muse/welcome.png 2>/dev/null || true
