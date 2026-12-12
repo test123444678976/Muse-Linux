@@ -1,0 +1,6 @@
+#!/bin/bash
+echo "💜 Muse Linux - A atualizar..."
+sudo apt update && sudo apt upgrade -y
+sudo apt autoremove -y
+echo "✅ Sistema atualizado!"
+read -p "Prime Enter para sair..."
