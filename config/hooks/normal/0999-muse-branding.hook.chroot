@@ -1,0 +1,79 @@
+#!/bin/bash
+set -e
+echo "💜 A aplicar branding Muse..."
+
+# Hostname e hosts
+echo "muse" > /etc/hostname
+echo "127.0.0.1 localhost muse" > /etc/hosts
+
+# Plymouth
+if [ -f /usr/share/plymouth/themes/muse/muse.plymouth ]; then
+  plymouth-set-default-theme -R muse || true
+  update-initramfs -u || true
+fi
+
+# LightDM - Tema Muse
+mkdir -p /etc/lightdm
+cat > /etc/lightdm/lightdm.conf << 'EOF'
+[Seat:*]
+greeter-session=slick-greeter
+user-session=xfce
+greeter-hide-users=false
+EOF
+
+cat > /etc/lightdm/slick-greeter.conf << 'EOF'
+[Greeter]
+background=/usr/share/muse/wallpaper.jpg
+background-color=#170533
+draw-user-avatars=true
+font-name=Inter 11
+xft-antialias=true
+EOF
+
+# XFCE - Wallpaper default
+mkdir -p /etc/xdg/xfce4/xfconf/xfce-perchannel-xml
+cat > /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml << 'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-desktop" version="1.0">
+  <property name="backdrop" type="empty">
+    <property name="screen0" type="empty">
+      <property name="monitor0" type="empty">
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="string" value="/usr/share/muse/wallpaper.jpg"/>
+          <property name="image-style" type="int" value="5"/>
+        </property>
+      </property>
+    </property>
+  </property>
+</channel>
+EOF
+
+# Neofetch com logo Muse
+mkdir -p /etc/neofetch
+cat > /etc/neofetch/config.conf << 'EOF'
+print_info() {
+    info title
+    info underline
+    info "OS" distro
+    info "Host" model
+    info "Kernel" kernel
+    info "Uptime" uptime
+    info "Shell" shell
+    info "DE" de
+    info "CPU" cpu
+    info "Memory" memory
+    info cols
+}
+ascii_distro="muse"
+EOF
+
+# Permissões
+chmod +x /usr/bin/muse-welcome 2>/dev/null || true
+chmod +x /usr/bin/muse-store 2>/dev/null || true
+chmod +x /usr/bin/muse-update 2>/dev/null || true
+
+# Limpar apt
+apt clean
+rm -rf /var/lib/apt/lists/*
+
+echo "✅ Branding aplicado!"
