@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Muse Welcome
+Comment=Bem-vindo ao Muse Linux
+Exec=/usr/bin/muse-welcome
+Icon=muse
+X-GNOME-Autostart-enabled=true
+X-XFCE-Autostart-enabled=true
+NoDisplay=false
