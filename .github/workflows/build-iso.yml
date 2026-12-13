@@ -18,11 +18,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Instalar dependências
-        run: |
-          sudo apt update
-          sudo apt install -y live-build debootstrap squashfs-tools xorriso isolinux
-
       - name: Build ISO
         run: |
           chmod +x build.sh
