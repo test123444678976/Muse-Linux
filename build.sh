@@ -7,7 +7,7 @@ echo "💜 A construir Muse Linux 1.0..."
 
 # 1. Dependências
 sudo apt update
-sudo apt install -y live-build debootstrap squashfs-tools xorriso isolinux
+sudo apt install -y live-build debootstrap squashfs-tools xorriso isolinux curl
 
 # 2. Limpar build anterior
 rm -rf build
@@ -36,16 +36,23 @@ lb config \
 echo "📦 A copiar config..."
 cp -r ../config/* config/
 
-# 5. Branding extra
+# 5. Fetch VS Code for installation in the chroot hook
+mkdir -p config/includes.chroot/tmp
+curl --fail --location --silent --show-error \
+  "https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-x64" \
+  --output config/includes.chroot/tmp/vscode.deb
+chmod +x config/hooks/normal/*.hook.chroot
+
+# 6. Branding extra
 echo "muse" > config/includes.chroot/etc/hostname
 echo "Muse Linux 1.0 - Inspire Edition" > config/includes.chroot/etc/muse-version
 echo "127.0.0.1 localhost muse" > config/includes.chroot/etc/hosts
 
-# 6. Build!
+# 7. Build!
 echo "🔨 A compilar ISO... isto pode demorar 10-20 min"
 sudo lb build
 
-# 7. Mover ISO final
+# 8. Mover ISO final
 mkdir -p ../iso
 mv live-image-amd64.hybrid.iso ../iso/muse-linux-1.0-amd64.iso
 

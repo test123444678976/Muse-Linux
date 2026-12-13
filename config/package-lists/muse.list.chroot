@@ -7,7 +7,7 @@ xfce4 xfce4-goodies lightdm slick-greeter plank
 
 # Muse Apps
 firefox-esr gimp kdenlive obs-studio audacity vlc
-neofetch htop git curl python3 code
+neofetch htop git curl python3 geany
 
 # Drivers
 firmware-linux firmware-realtek firmware-iwlwifi
