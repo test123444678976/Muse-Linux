@@ -27,11 +27,9 @@ lb config \
   --bootappend-live "boot=live quiet splash plymouth.ignore-serial-consoles" \
   --memtest none \
   --win32-loader false \
-  --debootstrap-options "--include=apt-transport-https,ca-certificates,gnupg" \
   --apt-indices false \
   --apt-recommends true \
-  --security true \
-  --updates true
+  --security true
 
 # 4. Copiar a tua config (packages, branding, hooks)
 echo "📦 A copiar config..."

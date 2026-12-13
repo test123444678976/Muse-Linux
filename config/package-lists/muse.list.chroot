@@ -1,5 +1,6 @@
 # Base
 live-boot live-config systemd
+apt-transport-https ca-certificates gnupg
 
 # Desktop
 xfce4 xfce4-goodies lightdm slick-greeter plank
