@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Muse
+Description=Muse Linux Boot - Inspire Edition
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/muse
+ScriptFile=/usr/share/plymouth/themes/muse/muse.script
