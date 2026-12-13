@@ -1,0 +1,30 @@
+// Muse Linux Boot
+Window.SetBackgroundTopColor(0.09, 0.02, 0.20);
+Window.SetBackgroundBottomColor(0.27, 0.10, 0.55);
+
+logo = Image("logo.png");
+logo_sprite = Sprite(logo);
+logo_sprite.SetX(Window.GetX() + Window.GetWidth()/2 - logo.GetWidth()/2);
+logo_sprite.SetY(Window.GetY() + Window.GetHeight()/2 - logo.GetHeight()/2 - 60);
+
+progress_box = Image("progress_box.png");
+progress_bar = Image("progress_bar.png");
+
+progress_box_sprite = Sprite(progress_box);
+progress_box_sprite.SetX(Window.GetX() + Window.GetWidth()/2 - progress_box.GetWidth()/2);
+progress_box_sprite.SetY(Window.GetY() + Window.GetHeight()/2 + 60);
+
+progress_bar_sprite = Sprite(progress_bar);
+progress_bar_sprite.SetX(Window.GetX() + Window.GetWidth()/2 - progress_box.GetWidth()/2);
+progress_bar_sprite.SetY(Window.GetY() + Window.GetHeight()/2 + 60);
+progress_bar_sprite.SetOpacity(0);
+
+fun progress_callback(duration, progress) {
+  if (progress_bar_sprite.GetOpacity() == 0) {
+    progress_bar_sprite.SetOpacity(1);
+  }
+  progress_bar_sprite.SetX(Window.GetX() + Window.GetWidth()/2 - progress_box.GetWidth()/2);
+  progress_bar_sprite.SetWidth(progress_box.GetWidth() * progress);
+}
+
+Plymouth.SetBootProgressFunction(progress_callback);
