@@ -1,13 +1,13 @@
 # Base
-live-boot live-config systemd
+live-boot live-config systemd plymouth
 apt-transport-https ca-certificates gnupg
 
 # Desktop
-xfce4 xfce4-goodies lightdm slick-greeter plank
+xfce4 xfce4-goodies lightdm slick-greeter plank thunar xfce4-settings
 
 # Muse Apps
 firefox-esr gimp kdenlive obs-studio audacity vlc
-neofetch htop git curl python3 geany
+fastfetch htop git curl python3 python3-tk geany gnome-software
 
 # Drivers
-firmware-linux firmware-realtek firmware-iwlwifi
+firmware-linux-free firmware-realtek firmware-iwlwifi

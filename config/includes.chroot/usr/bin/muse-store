@@ -1,3 +1,4 @@
 #!/bin/bash
+#!/bin/bash
 # Muse Store - wrapper para GNOME Software com branding Muse
 exec gnome-software "$@"
