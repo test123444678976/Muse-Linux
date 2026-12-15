@@ -37,7 +37,7 @@ lb config \
   --distribution trixie \
   --architectures amd64 \
   --binary-images iso-hybrid \
-  --bootloaders syslinux,grub-pc \
+  --bootloaders syslinux \
   --archive-areas "main contrib non-free non-free-firmware" \
   --debian-installer live \
   --iso-volume "MUSE_LINUX_1.0" \
