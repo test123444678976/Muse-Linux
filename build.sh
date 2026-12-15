@@ -37,6 +37,7 @@ lb config \
   --distribution trixie \
   --architectures amd64 \
   --binary-images iso-hybrid \
+  --bootloaders syslinux,grub-pc \
   --archive-areas "main contrib non-free non-free-firmware" \
   --debian-installer live \
   --iso-volume "MUSE_LINUX_1.0" \
@@ -52,31 +53,11 @@ lb config \
   --firmware-chroot false \
   --firmware-binary false
 
-# 4. Configuração extra do boot
-mkdir -p config/bootloaders/isolinux
-cat > config/bootloaders/isolinux/isolinux.cfg << 'EOF'
-DEFAULT muse
-LABEL muse
-  MENU LABEL ^Muse Linux 1.0
-  KERNEL /live/vmlinuz
-  APPEND boot=live quiet splash plymouth.ignore-serial-consoles
-
-LABEL muse-safe
-  MENU LABEL Muse Linux (Safe Mode)
-  KERNEL /live/vmlinuz
-  APPEND boot=live nomodeset quiet splash plymouth.ignore-serial-consoles
-
-LABEL install
-  MENU LABEL ^Install Muse Linux
-  KERNEL /install/vmlinuz
-  APPEND vga=788 --- quiet 
-EOF
-
-# 5. Copiar a tua config (packages, branding, hooks)
+# 4. Copiar a tua config (packages, branding, hooks)
 echo "📦 A copiar config..."
 cp -r ../config/* config/
 
-# 6. Fetch VS Code for installation in the chroot hook
+# 5. Fetch VS Code for installation in the chroot hook
 mkdir -p config/includes.chroot/tmp
 if ! curl --fail --location --silent --show-error --retry 5 --retry-delay 3 \
   "https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-x64" \
@@ -132,16 +113,16 @@ png(theme / "progress_box.png", (90, 45, 130), 320, 20)
 png(theme / "progress_bar.png", (167, 139, 250), 320, 20)
 PY
 
-# 7. Branding extra
+# 6. Branding extra
 echo "muse" > config/includes.chroot/etc/hostname
 echo "Muse Linux 1.0 - Inspire Edition" > config/includes.chroot/etc/muse-version
 echo "127.0.0.1 localhost muse" > config/includes.chroot/etc/hosts
 
-# 8. Build!
+# 7. Build!
 echo "🔨 A compilar ISO... isto pode demorar 10-20 min"
 $SUDO lb build
 
-# 9. Mover ISO final
+# 8. Mover ISO final
 mkdir -p ../iso
 mv live-image-amd64.hybrid.iso ../iso/muse-linux-1.0-amd64.iso
 
@@ -150,4 +131,3 @@ echo "✅ PRONTO!"
 echo "📁 ISO em: iso/muse-linux-1.0-amd64.iso"
 echo "💜 Muse Linux 1.0 criado com sucesso!"
 ls -lh ../iso/
-
